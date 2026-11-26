@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101419">
+  <meta name="description" content="Немецкий для IT: 25 карточек с переводом, рабочими примерами и тестом.">
+  <title>IT-Deutsch · Немецкий для IT</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./cards.js" defer></script>
+  <script src="./study.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">К занятию</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand"><span class="mark" aria-hidden="true">&gt;_</span> IT-Deutsch</span>
+      <span class="languages" aria-label="Немецкий и русский"><span lang="de">DE</span> <span aria-hidden="true">/</span> RU</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="intro">
+      <h1>Немецкий <span>для IT.</span></h1>
+      <p>От заявки в поддержку до строки кода. Учи термины и проверяй себя на рабочих примерах.</p>
+    </header>
+    <noscript>Включи JavaScript, чтобы начать занятие.</noscript>
+
+    <div class="layout">
+      <aside class="settings" aria-label="Тема и прогресс">
+        <div class="topic">
+          <label for="topic">Тема</label>
+          <div class="select-field">
+            <select id="topic">
+              <option value="all">Все темы</option>
+              <option value="support">IT-поддержка</option>
+              <option value="network">Сети</option>
+              <option value="security">Безопасность</option>
+              <option value="development">Разработка</option>
+              <option value="hardware">Оборудование</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="progress" aria-labelledby="progress-title">
+          <h2 id="progress-title">Выучено по теме</h2>
+          <p id="progress-text" class="progress-text">0 из 25</p>
+          <div id="progress-bar" class="meter" role="progressbar" aria-labelledby="progress-title" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><span></span></div>
+        </section>
+        <p id="storage-note" class="storage-note" hidden>Прогресс доступен до закрытия страницы.</p>
+      </aside>
+
+      <section class="study" id="study" tabindex="-1" aria-label="Занятие">
+        <div class="study-top">
+          <div class="modes" role="group" aria-label="Режим занятия">
+            <button type="button" data-mode="cards" aria-pressed="true">Карточки</button>
+            <button type="button" data-mode="quiz" aria-pressed="false">Тест</button>
+          </div>
+          <p id="session-count" class="session-count"></p>
+        </div>
+
+        <article class="card">
+          <div class="card-content" id="card-content">
+            <div class="card-header" id="card-header">
+              <p id="card-topic" class="card-topic"></p>
+              <p id="card-prompt" class="card-prompt"></p>
+            </div>
+            <h2 id="term" tabindex="-1"></h2>
+            <div id="choices" class="choices" role="group" aria-label="Варианты ответа" hidden></div>
+            <p id="feedback" class="feedback" role="status"></p>
+            <div id="answer" class="answer" hidden>
+              <p id="translation" class="translation" tabindex="-1"></p>
+              <p id="example" class="example" lang="de"></p>
+              <p id="example-ru" class="example-ru"></p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="reveal" class="primary" aria-controls="answer" hidden>Показать перевод</button>
+            <button type="button" id="again" class="secondary" hidden>Повторить</button>
+            <button type="button" id="known" class="primary" hidden>Знаю</button>
+            <button type="button" id="next" class="primary" hidden>Дальше</button>
+            <button type="button" id="restart" class="primary" hidden>Новое занятие</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
